@@ -299,7 +299,7 @@ PathToAbsolute(relativePath) → string
 Bang(command)
 Log(message, level)
 GetCursorPos() → JSON string: {x, y}
-GetMonitorFromPoint(x, y, fallback) → JSON string with the Display fields, or "null" (default, fallback), "nearest" or "primary"
+GetMonitorFromPoint(x, y, fallback) → JSON string display data, or "null"; fallback: "null" (default), "nearest" or "primary"
 
 ; Window & WebView
 ; ----------------
