@@ -21,4 +21,4 @@
     </tr>
   </tbody>
 </table>
-##AutoStart
+<a href="#autostart">AutoStart</a>
