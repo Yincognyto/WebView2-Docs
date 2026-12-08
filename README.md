@@ -17,7 +17,7 @@
         <code>0</code> = Disabled<br/>
         <code>1</code> = Enabled
       </td>
-      <td align="center"><a href="#autostart"></a></td>
+      <td align="center"><a href="#autostart">Details</a></td>
     </tr>
   </tbody>
 </table>
