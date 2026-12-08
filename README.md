@@ -273,8 +273,8 @@ button {app-region: no-drag;}
 
 ; Units
 ; -----
-- screen positions (Move, SetWindowRect x/y, GetWindowRect x/y, GetCursorPos, GetMonitorFromPoint) are physical screen pixels
-- WebView sizes (UpdateWebViewArea, SetWindowRect w/h, GetWindowRect width/height) are skin units, like the measure's X/Y/W/H
+- screen positions (Move, SetWindowRect x/y, GetWindowRect x/y, GetCursorPos, GetMonitorFromPoint) = physical screen pixels
+- WebView sizes (UpdateWebViewArea, SetWindowRect w/h, GetWindowRect width/height) = skin units, like the measure's X/Y/W/H
 
 ; Reading Options
 ; ---------------
@@ -299,7 +299,7 @@ PathToAbsolute(relativePath) → string
 Bang(command)
 Log(message, level)
 GetCursorPos() → JSON string: {x, y}
-GetMonitorFromPoint(x, y, fallback) → JSON string display data, or "null"; fallback: "null" (default), "nearest" or "primary"
+GetMonitorFromPoint(x, y, fallback) → JSON string, or "null"; fallback = "null" (default), "nearest" or "primary"
 
 ; Window & WebView
 ; ----------------
