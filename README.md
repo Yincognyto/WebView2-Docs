@@ -1,3 +1,13 @@
+```[WebView2]```
+<details>
+  <summary><code>AutoStart=1</code></summary>
+  Powered by Microsoft Edge WebView2
+</details>
+<details>
+  <summary><code>URL=""</code></summary>
+  Powered by Microsoft Edge WebView2
+</details>
+
 <table>
   <thead>
     <tr>
