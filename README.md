@@ -270,7 +270,6 @@ Drag(threshold) = boolean: starts a native skin drag
 SetWindowRect(x, y, w, h) = sets the WebView size to w × h and moves the skin window to x, y
 GetWindowRect() = JSON string: {x, y, width, height}, in the same units as SetWindowRect
 UpdateWebViewArea(x, y, w, h, margin) = moves and resizes the WebView inside the skin
-UpdateWebViewScale(scale) = changes Scale at runtime (0.25 to 5)
 Focus() = boolean: gives the WebView keyboard focus
 
 ; Properties
