@@ -29,7 +29,7 @@ Margin=0
 ZoomFactor=1.0
 MeterName=""
 Hidden=0
-Clickthrough=2
+Clickthrough=2              -> Mouse goes to: 0 = Page; 1 = Skin; 2 = Page or Skin (CTRL held); 3 = Skin or Page (CTRL held)
 
 ; Browser Options
 ; ---------------
