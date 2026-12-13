@@ -155,7 +155,8 @@ $Favicon$ = The path of the page's icon
 [WebView2:Favicon()] = The path of the page's icon
 [WebView2:CanGoBack()] = 1 when there's a page to go back to, 0 otherwise or while the WebView isn't running
 [WebView2:CanGoForward()] = 1 when there's a page to go forward to, 0 otherwise
-[WebView2:CallJS('alert("Script Run")')] = What a JavaScript function returns
+[WebView2:CallJS('function', 'argument', ...)] = What a JavaScript function returns
+
 
 ; User Data Folder Path
 ; =====================
