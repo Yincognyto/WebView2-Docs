@@ -42,32 +42,32 @@ DefaultFavicon=""
 
 ; JavaScript Options
 ; ------------------
-ApiAccess=0                   -> RainmeterAPI availability to the page: 0 = Off, 1 = Main page, 2 = All frames (any origin)
-FileAccess=0                  -> 0 = Ask, 1 = Allow File System Access API without a permission prompt for local pages.
-CustomEvents=""               -> Events sent to the page: Display, Window, Input, Skin, All, None or the empty string.
+ApiAccess=0                 -> RainmeterAPI availability to the page: 0 = Off, 1 = Main page, 2 = All frames (any origin)
+FileAccess=0                -> 0 = Ask, 1 = Allow File System Access API without a permission prompt for local pages.
+CustomEvents=""             -> Events sent to the page: Display, Window, Input, Skin, All, None or the empty string.
 
 ; WebView State Actions
 ; ---------------------
-OnWebViewLoadAction=[]        -> WebView starts.
-OnWebViewFailAction=[]        -> WebView fails.
-OnWebViewStopAction=[]        -> WebView stops.
-OnStateChangeAction=[]        -> WebView initialization or navigation states change.
+OnWebViewLoadAction=[]      -> WebView starts.
+OnWebViewFailAction=[]      -> WebView fails.
+OnWebViewStopAction=[]      -> WebView stops.
+OnStateChangeAction=[]      -> WebView initialization or navigation states change.
 
 ; Navigation State Actions
 ; ------------------------
-OnUrlChangeAction=[]          -> The current URL changes.
-OnPageLoadStartAction=[]      -> The navigation starts. Runs once per navigation, even when it goes through redirects.
-OnPageLoadingAction=[]        -> The page starts loading.
-OnPageDOMLoadAction=[]        -> The DOM content is loaded.
-OnPageFirstLoadAction=[]      -> The first time a page is loaded.
-OnPageReloadAction=[]         -> The page is reloaded.
-OnPageLoadFinishAction=[]     -> The navigation is finished.
-OnPageLoadFailAction=[]       -> The page fails to load, after the state changes to 500+ and before OnPageLoadFinishAction.
+OnUrlChangeAction=[]        -> The current URL changes.
+OnPageLoadStartAction=[]    -> The navigation starts. Runs once per navigation, even when it goes through redirects.
+OnPageLoadingAction=[]      -> The page starts loading.
+OnPageDOMLoadAction=[]      -> The DOM content is loaded.
+OnPageFirstLoadAction=[]    -> The first time a page is loaded.
+OnPageReloadAction=[]       -> The page is reloaded.
+OnPageLoadFinishAction=[]   -> The navigation is finished.
+OnPageLoadFailAction=[]     -> The page fails to load, after the state changes to 500+ and before OnPageLoadFinishAction.
 
 ; Page Actions
 ; ------------
-OnTitleChangeAction=[]        -> Triggers when the page's title changes.
-OnFaviconChangeAction=[]      -> Triggers when the page's icon changes, or the page no longer has one.
+OnTitleChangeAction=[]      -> Triggers when the page's title changes.
+OnFaviconChangeAction=[]    -> Triggers when the page's icon changes, or the page no longer has one.
 
 ; Measure - Number Value
 ; ======================
