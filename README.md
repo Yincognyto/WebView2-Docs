@@ -5,69 +5,69 @@
 ; Plugin Options
 ; --------------
 [WebView2]
-Measure=Plugin
-Plugin=WebView2
+Measure=Plugin              -> Measure type
+Plugin=WebView2             -> Plugin name
 
 ; WebView Options
 ; ---------------
-AutoStart=1
-URL=""
+AutoStart=1                 -> Automatically load WebView on skin load: 0 = Disabled, 1 = Enabled
+URL=""                      -> Home URL: a.html, #@#a.html, file:///a.html, http://a.html, https://a.html, view-source:a.html
 
 ; Virtual Host Options
 ; --------------------
-HostSecurity=1
-HostOrigin=1
-HostPath=""
+HostSecurity=1              -> Set a preferred protocol for the virtual host: 0 = http (not secure), 1 = https (secure)
+HostOrigin=1                -> Host name for the virtual host: 0 = current-config (not shared), 1 = rootconfig (shared)
+HostPath=""                 -> The path to the folder that contains the index.html that the virtual host will load
 
 ; Window Options
 ; --------------
-X=0
-Y=0
-W=0
-H=0
-Margin=0
-ZoomFactor=1.0
-MeterName=""
-Hidden=0
-Clickthrough=2              -> Mouse goes to: 0 = Page; 1 = Skin; 2 = Page or Skin (CTRL held); 3 = Skin or Page (CTRL held)
+X=0                         -> Horizontal position of the WebView inside the skin, in skin units
+Y=0                         -> Vertical position of the WebView inside the skin, in skin units
+W=0                         -> WebView width, in skin units
+H=0                         -> WebView height, in skin units
+Margin=0                    -> Inset applied to every side of the X/Y/W/H area, in skin units
+ZoomFactor=1.0              -> Page zoom, applied on top of the skin's zoom
+MeterName=""                -> Name of an updated meter whose X, Y, W and H the plugin keeps equal to the WebView area
+Hidden=0                    -> Window visibility: 0 = Visible, 1 = Hidden
+Clickthrough=2              -> Mouse goes to: 0 = Page, 1 = Skin, 2 = Page or Skin (CTRL held), 3 = Skin or Page (CTRL held)
 
 ; Browser Options
 ; ---------------
 UserAgent=""                -> Custom user-agent string override
-ZoomControl=1               -> Allow user-controlled zoom through CTRL+[SCROLL|PLUS|MINUS|0]: 0 = Disabled, 1 = Enabled.
-NewWindow=0                 -> Allow opening links in a new window: 0 = Disabled, 1 = Enabled.
-Notifications=0             -> Override JavaScript's Notification API permission: 0 = Deny, 1 = Allow.
-AssistiveFeatures=1         -> Allow Print, Find and Caret Browsing features: 0 = Disabled, 1 = Enabled.
-DefaultFavicon=""           -> Image returned by Favicon() and $Favicon$ when the page has no icon or failed to load.
+ZoomControl=1               -> Allow user-controlled zoom through CTRL and [SCROLL | + | - | 0]: 0 = Disabled, 1 = Enabled
+NewWindow=0                 -> Allow opening links in a new window: 0 = Disabled, 1 = Enabled
+Notifications=0             -> Override JavaScript's Notification API permission: 0 = Deny, 1 = Allow
+AssistiveFeatures=1         -> Allow Print, Find and Caret Browsing features: 0 = Disabled, 1 = Enabled
+DefaultFavicon=""           -> Image returned by Favicon() and $Favicon$ when the page has no icon or failed to load
 
 ; JavaScript Options
 ; ------------------
 ApiAccess=0                 -> RainmeterAPI availability to the page: 0 = Off, 1 = Main page, 2 = All frames (any origin)
-FileAccess=0                -> 0 = Ask, 1 = Allow File System Access API without a permission prompt for local pages.
-CustomEvents=""             -> Events sent to the page: Display, Window, Input, Skin, All, None or the empty string.
+FileAccess=0                -> 0 = Ask, 1 = Allow File System Access API without a permission prompt for local pages
+CustomEvents=""             -> Events sent to the page: Display, Window, Input, Skin, All, None or the empty string
 
 ; WebView State Actions
 ; ---------------------
-OnWebViewLoadAction=[]      -> WebView starts.
-OnWebViewFailAction=[]      -> WebView fails.
-OnWebViewStopAction=[]      -> WebView stops.
-OnStateChangeAction=[]      -> WebView initialization or navigation states change.
+OnWebViewLoadAction=[]      -> WebView starts
+OnWebViewFailAction=[]      -> WebView fails
+OnWebViewStopAction=[]      -> WebView stops
+OnStateChangeAction=[]      -> WebView initialization or navigation states change
 
 ; Navigation State Actions
 ; ------------------------
-OnUrlChangeAction=[]        -> The current URL changes.
-OnPageLoadStartAction=[]    -> The navigation starts. Runs once per navigation, even when it goes through redirects.
-OnPageLoadingAction=[]      -> The page starts loading.
-OnPageDOMLoadAction=[]      -> The DOM content is loaded.
-OnPageFirstLoadAction=[]    -> The first time a page is loaded.
-OnPageReloadAction=[]       -> The page is reloaded.
-OnPageLoadFinishAction=[]   -> The navigation is finished.
-OnPageLoadFailAction=[]     -> The page fails to load, after the state changes to 500+ and before OnPageLoadFinishAction.
+OnUrlChangeAction=[]        -> The current URL changes
+OnPageLoadStartAction=[]    -> The navigation starts (runs once per navigation, even when it goes through redirects)
+OnPageLoadingAction=[]      -> The page starts loading
+OnPageDOMLoadAction=[]      -> The DOM content is loaded
+OnPageFirstLoadAction=[]    -> The first time a page is loaded
+OnPageReloadAction=[]       -> The page is reloaded
+OnPageLoadFinishAction=[]   -> The navigation is finished
+OnPageLoadFailAction=[]     -> The page fails to load, after the state changes to 500+ and before OnPageLoadFinishAction
 
 ; Page Actions
 ; ------------
-OnTitleChangeAction=[]      -> Triggers when the page's title changes.
-OnFaviconChangeAction=[]    -> Triggers when the page's icon changes, or the page no longer has one.
+OnTitleChangeAction=[]      -> The page's title changes
+OnFaviconChangeAction=[]    -> The page's icon changes, or the page no longer has one
 
 ; Measure - Number Value
 ; ======================
@@ -82,10 +82,10 @@ OnFaviconChangeAction=[]    -> Triggers when the page's icon changes, or the pag
 200 = Web content is loading
 300 = Web content is loaded
 400 = Navigation has finished
-500..518 = The page failed to load (Web Error Status = 500 + 0..18 reason code)
+500..518 = The page failed to load (Navigation Error = 500 + 0..18 Web Error Status)
 
-; Web Error Status
-; ----------------
+; Navigation Errors
+; -----------------
 500 = Unknown
 501 = CertificateCommonNameIsIncorrect
 502 = CertificateExpired
@@ -141,21 +141,21 @@ CurrentURL
 ; Placeholders (in any action)
 ; ============================
 
-$URL$
-$Title$
-$Error$
-$Favicon$
+$URL$ = The current URL
+$Title$ = The page's title
+$Error$ = Why the last navigation failed (Web Error Status); empty once a new navigation starts
+$Favicon$ = The path of the page's icon
 
-; Section Variables
-; =================
+; Section Variables (case sensitive)
+; ==================================
 
-[WebView2:Url()]
-[WebView2:Title()]
-[WebView2:Error()]
-[WebView2:Favicon()]
-[WebView2:CanGoBack()]
-[WebView2:CanGoForward()]
-[WebView2:CallJS('alert("Example script")')]
+[WebView2:Url()] = The current URL, the same as the measure's string value ([&WebView2])
+[WebView2:Title()] = The page's title
+[WebView2:Error()] = Why the last navigation failed (Web Error Status); empty once a new navigation starts
+[WebView2:Favicon()] = The path of the page's icon
+[WebView2:CanGoBack()] = 1 when there's a page to go back to, 0 otherwise or while the WebView isn't running
+[WebView2:CanGoForward()] = 1 when there's a page to go forward to, 0 otherwise
+[WebView2:CallJS('alert("Script Run")')] = What a JavaScript function returns
 
 ; User Data Folder Path
 ; =====================
@@ -309,7 +309,7 @@ changes = init, monitor, count, primary, dpi, refreshRate, bounds, workArea
 
 ; Window Event - detail Field
 ; ---------------------------
-; The skin window and the WebView area.
+; The skin window and the WebView area
 
 window = Skin window {x, y, width, height}, screen pixels
 skinScale, skinDpiFactor, skinZoomFactor = The skin's scale (DPI × zoom), DPI and zoom, as in RainmeterAPI
