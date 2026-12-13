@@ -33,12 +33,12 @@ Clickthrough=2
 
 ; Browser Options
 ; ---------------
-UserAgent=""
-ZoomControl=1
-NewWindow=0
-Notifications=0
-AssistiveFeatures=1
-DefaultFavicon=""
+UserAgent=""                -> Custom user-agent string override
+ZoomControl=1               -> Allow user-controlled zoom through CTRL+[SCROLL|PLUS|MINUS|0]: 0 = Disabled, 1 = Enabled.
+NewWindow=0                 -> Allow opening links in a new window: 0 = Disabled, 1 = Enabled.
+Notifications=0             -> Override JavaScript's Notification API permission: 0 = Deny, 1 = Allow.
+AssistiveFeatures=1         -> Allow Print, Find and Caret Browsing features: 0 = Disabled, 1 = Enabled.
+DefaultFavicon=""           -> Image returned by Favicon() and $Favicon$ when the page has no icon or failed to load.
 
 ; JavaScript Options
 ; ------------------
