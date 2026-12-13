@@ -235,8 +235,8 @@ button {app-region: no-drag;}
 
 ; Units
 ; -----
-; - screen positions (Move, SetWindowRect x/y, GetWindowRect x/y, GetCursorPos, GetMonitorFromPoint) = physical screen pixels
-; - WebView sizes (UpdateWebViewArea, SetWindowRect w/h, GetWindowRect width/height) = skin units, like the measure's X/Y/W/H
+; - screen positions (Move, SetWindowRect x/y, GetWindowRect x/y, GetCursorPos, GetMonitorFromPoint): physical screen pixels
+; - WebView sizes (UpdateWebViewArea, SetWindowRect w/h, GetWindowRect width/height): skin units, like the measure's X/Y/W/H
 
 ; Reading Options
 ; ---------------
