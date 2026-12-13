@@ -1,53 +1,3 @@
-```[WebView2]```
-<details>
-  <summary><code>AutoStart=1</code></summary>
-  Powered by Microsoft Edge WebView2
-</details>
-<details>
-  <summary><code>URL=""</code></summary>
-  Powered by Microsoft Edge WebView2
-</details>
-
-<table>
-  <thead>
-    <tr>
-      <th>Option</th>
-      <th>Description</th>
-      <th>Default</th>
-      <th>Values</th>
-      <th>Details</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><code>AutoStart</code></td>
-      <td align="center">Load WebView2 on skin load</td>
-      <td align="center"><code>1</code></td>
-      <td align="left">
-        <code>0</code> = Disabled<br/>
-        <code>1</code> = Enabled
-      </td>
-      <td align="center"><a href="#autostart">Details</a></td>
-    </tr>
-    <tr>
-      <td align="center"><code>URL</code></td>
-      <td align="center">Home URL</td>
-      <td align="center"><code>""</code></td>
-      <td align="left">
-        <code>file:///#@#file.html</code><br/>
-        <code>http://example.com</code><br/>
-        <code>https://example.com</code><br/>
-        <code>view-source:https://example.com</code><br/>
-        <code>path\to\file.html</code><br/>
-        <code>path\to\img.gif</code><br/>
-        <code>file.html</code><br/>
-      </td>
-      <td align="center"><a href="#autostart">Details</a></td>
-    </tr>
-  </tbody>
-</table>
-<br/>
-
 ```
 ; Measure - Option Defaults
 ; =========================
@@ -92,32 +42,32 @@ DefaultFavicon=""
 
 ; JavaScript Options
 ; ------------------
-ApiAccess=0
-FileAccess=0
-CustomEvents=""
+ApiAccess=0                   -> RainmeterAPI availability to the page: 0 = Off, 1 = Main page, 2 = All frames (any origin)
+FileAccess=0                  -> 0 = Ask, 1 = Allow File System Access API without a permission prompt for local pages.
+CustomEvents=""               -> Events sent to the page: Display, Window, Input, Skin, All, None or the empty string.
 
 ; WebView State Actions
 ; ---------------------
-OnWebViewLoadAction=[]
-OnWebViewFailAction=[]
-OnWebViewStopAction=[]
-OnStateChangeAction=[]
+OnWebViewLoadAction=[]        -> WebView starts.
+OnWebViewFailAction=[]        -> WebView fails.
+OnWebViewStopAction=[]        -> WebView stops.
+OnStateChangeAction=[]        -> WebView initialization or navigation states change.
 
 ; Navigation State Actions
 ; ------------------------
-OnUrlChangeAction=[]
-OnPageLoadStartAction=[]
-OnPageLoadingAction=[]
-OnPageDOMLoadAction=[]
-OnPageFirstLoadAction=[]
-OnPageReloadAction=[]
-OnPageLoadFinishAction=[]
-OnPageLoadFailAction=[]
+OnUrlChangeAction=[]          -> The current URL changes.
+OnPageLoadStartAction=[]      -> The navigation starts. Runs once per navigation, even when it goes through redirects.
+OnPageLoadingAction=[]        -> The page starts loading.
+OnPageDOMLoadAction=[]        -> The DOM content is loaded.
+OnPageFirstLoadAction=[]      -> The first time a page is loaded.
+OnPageReloadAction=[]         -> The page is reloaded.
+OnPageLoadFinishAction=[]     -> The navigation is finished.
+OnPageLoadFailAction=[]       -> The page fails to load, after the state changes to 500+ and before OnPageLoadFinishAction.
 
 ; Page Actions
 ; ------------
-OnTitleChangeAction=[]
-OnFaviconChangeAction=[]
+OnTitleChangeAction=[]        -> Triggers when the page's title changes.
+OnFaviconChangeAction=[]      -> Triggers when the page's icon changes, or the page no longer has one.
 
 ; Measure - Number Value
 ; ======================
@@ -397,56 +347,3 @@ clickThrough, draggable = The skin's settings, true/false
 zPosition = Same values as !ZPos: -2 on desktop, -1 bottom, 0 normal, 1 topmost, 2 stay topmost
 changes = init, scale, transparency, clickThrough, draggable, zPosition
 ```
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-#### AutoStart
-
