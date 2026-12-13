@@ -11,7 +11,7 @@ Plugin=WebView2             -> Plugin name
 ; WebView Options
 ; ---------------
 AutoStart=1                 -> Automatically load WebView on skin load: 0 = Disabled, 1 = Enabled
-URL=""                      -> Home URL: a.html, #@#a.html, file:///a.html, http://a.html, https://a.html, view-source:a.html
+URL=""                      -> Home URL: a.html, #@#a.gif, file:///a.html, http://a.html, https://a.html, view-source:a.html
 
 ; Virtual Host Options
 ; --------------------
