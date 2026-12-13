@@ -76,7 +76,6 @@ Y=0
 W=0
 H=0
 Margin=0
-Scale=1.0
 ZoomFactor=1.0
 MeterName=""
 Hidden=0
@@ -102,10 +101,10 @@ CustomEvents=""
 OnWebViewLoadAction=[]
 OnWebViewFailAction=[]
 OnWebViewStopAction=[]
+OnStateChangeAction=[]
 
 ; Navigation State Actions
 ; ------------------------
-OnStateChangeAction=[]
 OnUrlChangeAction=[]
 OnPageLoadStartAction=[]
 OnPageLoadingAction=[]
@@ -192,7 +191,10 @@ CurrentURL
 ; Placeholders (in any action)
 ; ============================
 
-$URL$ $Title$ $Error$ $Favicon$
+$URL$
+$Title$
+$Error$
+$Favicon$
 
 ; Section Variables
 ; =================
@@ -283,65 +285,117 @@ button {app-region: no-drag;}
 
 ; Units
 ; -----
-- screen positions (Move, SetWindowRect x/y, GetWindowRect x/y, GetCursorPos, GetMonitorFromPoint) = physical screen pixels
-- WebView sizes (UpdateWebViewArea, SetWindowRect w/h, GetWindowRect width/height) = skin units, like the measure's X/Y/W/H
+; - screen positions (Move, SetWindowRect x/y, GetWindowRect x/y, GetCursorPos, GetMonitorFromPoint) = physical screen pixels
+; - WebView sizes (UpdateWebViewArea, SetWindowRect w/h, GetWindowRect width/height) = skin units, like the measure's X/Y/W/H
 
 ; Reading Options
 ; ---------------
-ReadString(option, defaultValue) → string
-ReadInt(option, defaultValue) → number
-ReadDouble(option, defaultValue) → number
-ReadFormula(option, defaultValue) → number
-ReadPath(option, defaultValue) → string
+ReadString(option, defaultValue) = string
+ReadInt(option, defaultValue) = number
+ReadDouble(option, defaultValue) = number
+ReadFormula(option, defaultValue) = number
+ReadPath(option, defaultValue) = string
 
 ; Reading from Sections
 ; ---------------------
-ReadStringFromSection(section, option, defaultValue) → string
-ReadIntFromSection(section, option, defaultValue) → number
-ReadDoubleFromSection(section, option, defaultValue) → number
-ReadFormulaFromSection(section, option, defaultValue) → number
+ReadStringFromSection(section, option, defaultValue) = string
+ReadIntFromSection(section, option, defaultValue) = number
+ReadDoubleFromSection(section, option, defaultValue) = number
+ReadFormulaFromSection(section, option, defaultValue) = number
 
 ; Utility Functions
 ; -----------------
-ReplaceVariables(text) → string
-GetVariable(variableName) → string
-PathToAbsolute(relativePath) → string
+ReplaceVariables(text) = string
+GetVariable(variableName) = string
+PathToAbsolute(relativePath) = string
 Bang(command)
 Log(message, level)
-GetCursorPos() → JSON string: {x, y}
-GetMonitorFromPoint(x, y, fallback) → JSON string, or "null"; fallback = "null" (default), "nearest" or "primary"
+GetCursorPos() = JSON string: {x, y}
+GetMonitorFromPoint(x, y, fallback) = JSON string, or "null"; fallback = "null" (default), "nearest" or "primary"
 
 ; Window & WebView
 ; ----------------
-Move(x, y): moves the skin window.
-Drag(threshold) → boolean: starts a native skin drag. See Using Drag().
-SetWindowRect(x, y, w, h): sets the WebView size to w×h and moves the skin window to x, y.
-GetWindowRect() → JSON string: {x, y, width, height}, in the same units as SetWindowRect.
-UpdateWebViewArea(x, y, w, h, margin): moves and resizes the WebView inside the skin.
-UpdateWebViewScale(scale): changes Scale at runtime (0.25 to 5).
-Focus() → boolean: gives the WebView keyboard focus.
+Move(x, y) = moves the skin window
+Drag(threshold) = boolean: starts a native skin drag
+SetWindowRect(x, y, w, h) = sets the WebView size to w × h and moves the skin window to x, y
+GetWindowRect() = JSON string: {x, y, width, height}, in the same units as SetWindowRect
+UpdateWebViewArea(x, y, w, h, margin) = moves and resizes the WebView inside the skin
+UpdateWebViewScale(scale) = changes Scale at runtime (0.25 to 5)
+Focus() = boolean: gives the WebView keyboard focus
 
 ; Properties
 ; ----------
-MeasureName → string
-SkinName → string
-SkinWindowHandle → string
-SettingsFile → string
-PluginVersion → string
-SkinScale → number: the skin's effective scale (DPI × zoom)
-SkinDpiScale → number
-SkinZoomScale → number
-WebViewScale → number: the current Scale
+MeasureName = string
+SkinName = string
+SkinWindowHandle = string
+SettingsFile = string
+PluginVersion = string
+SkinScale = number: the skin's effective scale (DPI × zoom)
+SkinDpiFactor = number: the skin window's DPI as a factor, like [$SkinDpiFactor] (e.g. 1.25 at 125%)
+SkinZoomFactor = number: the skin's zoom as a factor, like [$SkinZoomFactor] (e.g. 1.5 at 150%)
 
 ; Legacy
 ; ------
-Initialize(): does nothing; kept for older skins.
-Update() → number: 1 while the WebView is running, 0 otherwise
+Initialize() = does nothing; kept for older skins
+Update() = number: 1 while the WebView is running, 0 otherwise
 
 ; Custom Events
 ; =============
 
 window.addEventListener('CustomEvents', e => {console.log(e.detail);});
+
+; Display Event - detail Field
+; ----------------------------
+; The monitor the skin is on
+
+index = 1-based monitor number (enumeration order, which may differ from Rainmeter's @N)
+count = Number of monitors
+device = Device name, e.g. \\.\DISPLAY1
+primary = true on the primary monitor
+dpi, dpiFactor = Effective DPI, and the same as a factor (dpi / 96, like [$DisplayDpiFactor])
+refreshRate = Refresh rate in Hz
+bounds, workArea = {x, y, width, height} in screen pixels
+changes = init, monitor, count, primary, dpi, refreshRate, bounds, workArea
+
+; Window Event - detail Field
+; ---------------------------
+; The skin window and the WebView area.
+
+window = Skin window {x, y, width, height}, screen pixels
+skinScale, skinDpiFactor, skinZoomFactor = The skin's scale (DPI × zoom), DPI and zoom, as in RainmeterAPI
+visible = false while the measure has Hidden=1
+area = WebView area {x, y, width, height, margin, scale}, skin units after Scale
+webView = WebView rectangle {x, y, width, height}, physical pixels relative to the skin window
+changes = init, position, size, scale, visibility, area
+
+; Input Event - detail Field
+; --------------------------
+; Dragging and the Ctrl key
+
+; Drag events
+
+source = region (app-region or Ctrl drag), script (Drag() function) or keyboard (Move from the window menu)
+cursor = {x, y} in screen pixels
+delta = {x, y} moved since the drag started
+movement = {x, y} moved since the previous drag event
+elapsed = Milliseconds since the drag started
+window = Skin window {x, y, width, height}
+changes = dragStart, dragMove or dragEnd
+
+; Ctrl events (only while Clickthrough is 2 or 3)
+
+pressed = true while either Ctrl key is held
+changes = ctrl
+
+; Skin Event - detail Field
+; -------------------------
+; Requires Rainmeter 5.0 or later (on older versions the plugin doesn't send this event)
+
+skinScale, skinDpiFactor, skinZoomFactor = The skin's scale (DPI × zoom), DPI and zoom, as in RainmeterAPI
+transparency = 0–255
+clickThrough, draggable = The skin's settings, true/false
+zPosition = Same values as !ZPos: -2 on desktop, -1 bottom, 0 normal, 1 topmost, 2 stay topmost
+changes = init, scale, transparency, clickThrough, draggable, zPosition
 ```
 
 <br/>
